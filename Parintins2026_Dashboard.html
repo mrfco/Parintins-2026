@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Operação Festival de Parintins 2026 — Logic Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1a202c;min-height:100vh;padding:20px}
+
+/* ── PANEL ── */
+.panel{max-width:900px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.1);border:1px solid #e2e8f0}
+
+/* ── HERO ── */
+.hero{background:#023F5E;padding:24px 28px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(0,212,255,0.06)}
+.hero::after{content:'';position:absolute;right:40px;bottom:-100px;width:200px;height:200px;border-radius:50%;background:rgba(0,175,102,0.06)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hero-brand{display:flex;align-items:center;gap:10px}
+.hero-logo{width:32px;height:32px;background:#00AF66;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.hero-logo i{color:#fff;font-size:15px}
+.hero-brand-name{color:rgba(255,255,255,0.9);font-size:13px;font-weight:500}
+.hero-status{display:flex;align-items:center;gap:7px;background:rgba(227,73,72,0.15);border:1px solid rgba(227,73,72,0.4);border-radius:20px;padding:4px 12px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#e34948;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-status span{color:#ff6b6b;font-size:11px;font-weight:500}
+.hero-title{color:#fff;font-size:22px;font-weight:600;margin-bottom:4px;position:relative;z-index:1}
+.hero-sub{color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:20px}
+.hero-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative;z-index:1}
+.hkpi{background:rgba(255,255,255,0.07);border-radius:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.1)}
+.hkpi-num{font-size:24px;font-weight:600;line-height:1;margin-bottom:4px}
+.hkpi-num.c1{color:#00D4FF}
+.hkpi-num.c2{color:#00E5A0}
+.hkpi-num.c3{color:#eda100}
+.hkpi-label{font-size:10px;color:rgba(255,255,255,0.45)}
+
+/* ── TABS ── */
+.tabs{display:flex;background:#f8fafc;border-bottom:1px solid #e2e8f0;overflow-x:auto}
+.tab{padding:11px 18px;font-size:12px;font-weight:500;color:#718096;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px;transition:all 0.15s;flex-shrink:0;background:none;border-top:none;border-left:none;border-right:none}
+.tab:hover{color:#4a5568;background:#f1f5f9}
+.tab.active{color:#023F5E;border-bottom-color:#023F5E;background:#fff}
+.tab i{font-size:13px}
+
+/* ── CONTENT ── */
+.content{padding:20px 24px}
+.pane{display:none}
+.pane.active{display:block}
+
+/* ── TYPOGRAPHY ── */
+.sec-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a0aec0;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid #edf2f7}
+.sec-label:first-child{margin-top:0}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.card-hd{padding:9px 14px;border-bottom:1px solid #edf2f7;display:flex;align-items:center;gap:8px;background:#f8fafc}
+.card-hd i{font-size:14px}
+.card-hd-title{font-size:12px;font-weight:500;color:#2d3748;flex:1}
+.pill{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:500}
+.pill-blue{background:#ebf4ff;color:#1a56db}
+.pill-green{background:#f0fdf4;color:#166534}
+.pill-purple{background:#f5f3ff;color:#5b21b6}
+.pill-amber{background:#fffbeb;color:#92400e}
+.pill-red{background:#fff1f2;color:#9f1239}
+.pill-teal{background:#f0fdfa;color:#115e59}
+.pill-gray{background:#f1f5f9;color:#475569}
+.card-body{padding:10px 14px}
+
+/* ── METRIC CARDS ── */
+.mcard{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mcard.b::before{background:#023F5E}
+.mcard.g::before{background:#00AF66}
+.mcard.t::before{background:#00D4FF}
+.mcard.a::before{background:#eda100}
+.mcard.p::before{background:#4a3aa7}
+.mcard.r::before{background:#e34948}
+.mcard-num{font-size:26px;font-weight:600;color:#1a202c;line-height:1;margin-bottom:5px}
+.mcard-label{font-size:11px;color:#718096;margin-bottom:2px}
+.mcard-sub{font-size:10px;color:#a0aec0}
+
+/* ── ROWS ── */
+.row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #f7fafc}
+.row:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.dot.b{background:#023F5E}.dot.g{background:#00AF66}.dot.t{background:#00D4FF}
+.dot.a{background:#eda100}.dot.p{background:#4a3aa7}.dot.r{background:#e34948}
+.row-text{font-size:12px;color:#4a5568;flex:1;line-height:1.5}
+.row-text strong{color:#1a202c;font-weight:500}
+
+/* ── BAR ROWS ── */
+.bar-row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.bar-lbl{font-size:11px;color:#4a5568;width:200px;flex-shrink:0}
+.bar-track{flex:1;background:#f1f5f9;border-radius:4px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-num{font-size:12px;font-weight:600;color:#1a202c;min-width:28px;text-align:right}
+
+/* ── CONN ROWS ── */
+.conn{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;background:#f8fafc;border:1px solid #edf2f7;margin-bottom:6px}
+.conn:last-child{margin-bottom:0}
+.conn-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.conn-icon.b{background:#ebf4ff}.conn-icon.g{background:#f0fdf4}
+.conn-icon.a{background:#fffbeb}.conn-icon.p{background:#f5f3ff}
+.conn-icon i{font-size:14px}
+.conn-icon.b i{color:#1a56db}.conn-icon.g i{color:#166534}
+.conn-icon.a i{color:#92400e}.conn-icon.p i{color:#5b21b6}
+.conn-body{flex:1}
+.conn-title{font-size:12px;font-weight:500;color:#1a202c}
+.conn-desc{font-size:11px;color:#718096;margin-top:1px}
+
+/* ── ESCOPO ── */
+.esc-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f7fafc}
+.esc-row:last-child{border-bottom:none}
+.esc-org{font-size:10px;padding:3px 10px;border-radius:10px;min-width:62px;text-align:center;flex-shrink:0;font-weight:600;margin-top:1px}
+.esc-ssp{background:#ebf4ff;color:#1a56db}
+.esc-sec{background:#f0fdf4;color:#166534}
+.esc-senge{background:#f5f3ff;color:#5b21b6}
+.esc-desc{font-size:12px;color:#4a5568;flex:1;line-height:1.5}
+.esc-desc strong{color:#1a202c;font-weight:500}
+.esc-check{color:#00AF66;font-size:14px;flex-shrink:0;margin-top:2px}
+
+/* ── TIMELINE ── */
+.tl-spine{position:relative;padding-left:26px}
+.tl-spine::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:#e2e8f0;border-radius:2px}
+.tl-block{position:relative;margin-bottom:10px}
+.tl-dot-outer{position:absolute;left:-21px;top:12px;width:16px;height:16px;border-radius:50%;border:2.5px solid #f0f4f8;z-index:1}
+.tl-dot-outer.impl{background:#2a78d6}
+.tl-dot-outer.disp{background:#00AF66}
+.tl-dot-outer.op{background:#eda100}
+.tl-dot-outer.prev{background:#eda100}
+.tl-dot-outer.fest{background:#e34948}
+.tl-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.tl-card.is-fest{border-color:#fca5a5}
+.tl-card.is-disp{border-color:#86efac}
+.tl-hd{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none;transition:background 0.1s}
+.tl-hd:hover{background:#f8fafc}
+.tl-date{font-size:12px;font-weight:600;color:#1a202c;min-width:44px;flex-shrink:0}
+.tl-day{font-size:10px;color:#a0aec0;min-width:80px;flex-shrink:0}
+.tl-hl{font-size:12px;color:#4a5568;flex:1}
+.tl-tags{display:flex;gap:3px;flex-wrap:wrap}
+.tl-tag{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:500}
+.tl-tag.cam{background:#ebf4ff;color:#1a56db}
+.tl-tag.rede{background:#f0fdf4;color:#166534}
+.tl-tag.energia{background:#fffbeb;color:#92400e}
+.tl-tag.facial{background:#f5f3ff;color:#5b21b6}
+.tl-tag.lpr{background:#fff1f2;color:#9f1239}
+.tl-tag.manut{background:#fff1f2;color:#9f1239}
+.tl-tag.gov{background:#f0fdfa;color:#115e59}
+.tl-tag.prev{background:#fffbeb;color:#92400e}
+.tl-tag.fest{background:#e34948;color:#fff}
+.chevron{font-size:12px;color:#a0aec0;transition:transform 0.18s;flex-shrink:0}
+.chevron.open{transform:rotate(180deg)}
+.tl-body{display:none;border-top:1px solid #edf2f7}
+.tl-body.open{display:block}
+.tl-sides{display:grid;grid-template-columns:1fr 1fr}
+.tl-side{padding:10px 14px}
+.tl-side:first-child{border-right:1px solid #edf2f7}
+.tl-side-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.lbl-alm{color:#00AF66}
+.lbl-campo{color:#023F5E}
+.tl-item{display:flex;gap:6px;margin-bottom:5px}
+.tl-bul{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.tl-bul.alm{background:#00AF66}
+.tl-bul.campo{background:#023F5E}
+.tl-item-text{font-size:11px;color:#4a5568;line-height:1.45}
+.tl-item-text strong{color:#1a202c;font-weight:500}
+.tl-nota{padding:7px 14px;font-size:11px;color:#718096;display:flex;gap:6px;border-top:1px solid #edf2f7;background:#f8fafc}
+.tl-nota.warn{background:#fffbeb;color:#92400e;border-top-color:#fde68a}
+.tl-nota.crit{background:#fff1f2;color:#9f1239;border-top-color:#fca5a5}
+.tl-nota i{font-size:12px;flex-shrink:0;margin-top:1px}
+.phase-sep{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#a0aec0;padding:8px 0 4px}
+
+/* ── EQUIPE ── */
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eq-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:#f8fafc;border:1px solid #edf2f7}
+.eq-av{width:30px;height:30px;border-radius:50%;background:#023F5E;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.eq-name{font-size:12px;font-weight:500;color:#1a202c}
+.eq-role{font-size:10px;color:#718096}
+
+.plantao{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;margin-top:10px}
+.plantao-title{font-size:11px;font-weight:600;color:#92400e;margin-bottom:6px}
+.plantao-row{font-size:12px;color:#78350f;margin-bottom:3px}
+.plantao-row:last-child{margin-bottom:0}
+
+.notice{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 14px;font-size:12px;color:#166534;display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.notice i{flex-shrink:0;margin-top:1px}
+
+.footer{text-align:center;padding:14px 24px;border-top:1px solid #edf2f7;font-size:11px;color:#a0aec0;background:#f8fafc}
+</style>
+</head>
+<body>
+<div class="panel">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="hero-brand">
+      <div class="hero-logo"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="hero-brand-name">Logic Pro Tecnologia da Informação</span>
+    </div>
+    <div class="hero-status">
+      <div class="pulse"></div>
+      <span>Período crítico ativo — Festival 26 a 28/06</span>
+    </div>
+  </div>
+  <div class="hero-title">Operação Festival de Parintins 2026</div>
+  <div class="hero-sub">SSP-AM · SEC / ECOART · SENGE &nbsp;·&nbsp; Implantação 06/06 → Disponibilização 22/06 → Festival 26–28/06</div>
+  <div class="hero-kpis">
+    <div class="hkpi"><div class="hkpi-num c1">86</div><div class="hkpi-label">Câmeras</div></div>
+    <div class="hkpi"><div class="hkpi-num c2">36</div><div class="hkpi-label">APs Wi-Fi</div></div>
+    <div class="hkpi"><div class="hkpi-num c1">44</div><div class="hkpi-label">ONUs ativas</div></div>
+    <div class="hkpi"><div class="hkpi-num c2">10</div><div class="hkpi-label">Racks</div></div>
+    <div class="hkpi"><div class="hkpi-num c3">4</div><div class="hkpi-label">PCLs / LPR</div></div>
+    <div class="hkpi"><div class="hkpi-num c2">5</div><div class="hkpi-label">Bodycams</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="resumo"><i class="fa-solid fa-gauge-high"></i>Resumo executivo</button>
+  <button class="tab" data-tab="cameras"><i class="fa-solid fa-camera"></i>Câmeras</button>
+  <button class="tab" data-tab="conectividade"><i class="fa-solid fa-wifi"></i>Conectividade</button>
+  <button class="tab" data-tab="escopo"><i class="fa-solid fa-circle-check"></i>Entregas por órgão</button>
+  <button class="tab" data-tab="timeline"><i class="fa-solid fa-timeline"></i>Timeline de campo</button>
+  <button class="tab" data-tab="equipe"><i class="fa-solid fa-users"></i>Equipe</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ══ RESUMO ══ -->
+<div class="pane active" id="pane-resumo">
+  <div class="g4" style="margin-bottom:12px">
+    <div class="mcard b"><div class="mcard-label">Dias de implantação</div><div class="mcard-num">17</div><div class="mcard-sub">06/06 a 22/06 — prazo cumprido</div></div>
+    <div class="mcard g"><div class="mcard-label">Internet entregue à SEC</div><div class="mcard-num">1 Gbps</div><div class="mcard-sub">Antes do início do evento</div></div>
+    <div class="mcard a"><div class="mcard-label">MTTR meta</div><div class="mcard-num">2h</div><div class="mcard-sub">Restabelecimento de falhas críticas</div></div>
+    <div class="mcard p"><div class="mcard-label">Maior dia de instalação</div><div class="mcard-num">30</div><div class="mcard-sub">Câmeras em 12/06</div></div>
+  </div>
+
+  <div class="sec-label">Distribuição de câmeras por função operacional</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-body">
+      <div class="bar-row"><span class="bar-lbl">Reconhecimento facial</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:#4a3aa7"></div></div><span class="bar-num">36</span></div>
+      <div class="bar-row"><span class="bar-lbl">PTZ — videomonitoramento urbano</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:#023F5E"></div></div><span class="bar-num">27</span></div>
+      <div class="bar-row"><span class="bar-lbl">Bullet e Fisheye — apoio operacional</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:#00D4FF"></div></div><span class="bar-num">16</span></div>
+      <div class="bar-row"><span class="bar-lbl">LPR — leitura veicular (4 PCLs)</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:#e34948"></div></div><span class="bar-num">7</span></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="sec-label">Links de conectividade ativos</div>
+      <div class="conn"><div class="conn-icon b"><i class="fa-solid fa-tower-broadcast"></i></div><div class="conn-body"><div class="conn-title">Internet dedicada SEC — 1 Gbps</div><div class="conn-desc">Entregue antes do início do evento</div></div><span class="pill pill-green">Ativo</span></div>
+      <div class="conn"><div class="conn-icon g"><i class="fa-solid fa-wifi"></i></div><div class="conn-body"><div class="conn-title">Rede Wi-Fi — 36 APs Ruckus</div><div class="conn-desc">Arena, salas, camarotes e externos</div></div><span class="pill pill-green">Ativo</span></div>
+      <div class="conn"><div class="conn-icon a"><i class="fa-solid fa-satellite"></i></div><div class="conn-body"><div class="conn-title">Starlink Governador</div><div class="conn-desc">Link dedicado para o Governo do Estado</div></div><span class="pill pill-amber">Config.</span></div>
+      <div class="conn"><div class="conn-icon a"><i class="fa-solid fa-satellite"></i></div><div class="conn-body"><div class="conn-title">Starlink Container</div><div class="conn-desc">Contingência do NOC operacional</div></div><span class="pill pill-amber">Reserva</span></div>
+      <div class="conn"><div class="conn-icon p"><i class="fa-solid fa-broadcast-tower"></i></div><div class="conn-body"><div class="conn-title">Enlace rádio PTP</div><div class="conn-desc">Comunicação ponto a ponto</div></div><span class="pill pill-purple">Ativo</span></div>
+    </div>
+    <div>
+      <div class="sec-label">Pontos de controle LPR</div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-body">
+          <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Rua Paraíba</strong> — Mercadinho CD</div></div>
+          <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Rua Barreirinha</strong> — Ponte</div></div>
+          <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Curral Garantido</strong></div></div>
+          <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Curral Caprichoso</strong></div></div>
+          <div class="row"><span class="dot t"></span><div class="row-text">1 ONU dedicada por ponto — 4 ONUs inclusas no total de 44</div></div>
+        </div>
+      </div>
+      <div class="sec-label">NOC e sustentação</div>
+      <div class="card">
+        <div class="card-body">
+          <div class="row"><span class="dot b"></span><div class="row-text">Monitoramento contínuo 24h no container operacional</div></div>
+          <div class="row"><span class="dot b"></span><div class="row-text">Integração com equipe remota em Manaus para escalonamento</div></div>
+          <div class="row"><span class="dot g"></span><div class="row-text">CCR Datacom instalada definitivamente no POP Parintins</div></div>
+          <div class="row"><span class="dot a"></span><div class="row-text">Meta de restabelecimento: <strong>até 2 horas (MTTR)</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CÂMERAS ══ -->
+<div class="pane" id="pane-cameras">
+  <div class="sec-label">Videomonitoramento — câmeras PTZ</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-camera" style="color:#023F5E"></i><span class="card-hd-title">PTZ externas — cidade</span><span class="pill pill-blue">21 unidades</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot b"></span><div class="row-text">Pontos estratégicos da cidade — videomonitoramento urbano completo</div></div>
+        <div class="row"><span class="dot b"></span><div class="row-text">Aeroporto, Porto, Batalhão, residências e vias de acesso</div></div>
+        <div class="row"><span class="dot b"></span><div class="row-text">Imagens ao CICC Parintins e ao CICC Manaus em tempo real</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-camera" style="color:#023F5E"></i><span class="card-hd-title">PTZ internas — Bumbódromo</span><span class="pill pill-blue">6 unidades</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot b"></span><div class="row-text"><strong>5 câmeras PTZ</strong> — Bumbódromo e área da Ferradura</div></div>
+        <div class="row"><span class="dot b"></span><div class="row-text"><strong>1 câmera PTZ</strong> — gravação oficial do evento</div></div>
+        <div class="row"><span class="dot b"></span><div class="row-text">Torres de iluminação — Lado Garantido e Caprichoso</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Reconhecimento facial — 36 câmeras</div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-eye" style="color:#4a3aa7"></i><span class="card-hd-title">Bumbódromo</span><span class="pill pill-purple">19 un.</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot p"></span><div class="row-text">Câmeras faciais nos pontos internos — acessos, corredores e áreas operacionais</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-eye" style="color:#4a3aa7"></i><span class="card-hd-title">Pontos externos</span><span class="pill pill-purple">11 un.</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot p"></span><div class="row-text"><strong>5 câmeras</strong> — ruas estratégicas da cidade</div></div>
+        <div class="row"><span class="dot p"></span><div class="row-text"><strong>2 câmeras</strong> — Aeroporto de Parintins</div></div>
+        <div class="row"><span class="dot p"></span><div class="row-text"><strong>2 câmeras</strong> — Porto de Parintins</div></div>
+        <div class="row"><span class="dot p"></span><div class="row-text"><strong>2 câmeras</strong> — Tapiri (função facial)</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-tablet-screen-button" style="color:#4a3aa7"></i><span class="card-hd-title">Totens</span><span class="pill pill-purple">6 un.</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot p"></span><div class="row-text"><strong>3 totens</strong> com 2 câmeras faciais cada</div></div>
+        <div class="row"><span class="dot p"></span><div class="row-text">Posicionados nos pontos de maior fluxo de pessoas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Leitura veicular e câmeras de apoio</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-car" style="color:#e34948"></i><span class="card-hd-title">LPR — câmeras de leitura veicular</span><span class="pill pill-red">7 câmeras · 4 PCLs</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Rua Paraíba</strong> — Mercadinho CD</div></div>
+        <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Rua Barreirinha</strong> — Ponte</div></div>
+        <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Curral Garantido</strong></div></div>
+        <div class="row"><span class="dot r"></span><div class="row-text"><strong>PCL Curral Caprichoso</strong></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-video" style="color:#00a8cc"></i><span class="card-hd-title">Bullet e Fisheye — apoio operacional</span><span class="pill pill-teal">16 un.</span></div>
+      <div class="card-body">
+        <div class="row"><span class="dot t"></span><div class="row-text"><strong>7 câmeras Bullet</strong> — caixas Logic Pro</div></div>
+        <div class="row"><span class="dot t"></span><div class="row-text"><strong>2 câmeras Bullet</strong> — halls Lado Garantido e Caprichoso</div></div>
+        <div class="row"><span class="dot t"></span><div class="row-text"><strong>5 câmeras Bullet</strong> — container operacional e demais pontos</div></div>
+        <div class="row"><span class="dot t"></span><div class="row-text"><strong>2 câmeras Fisheye</strong> — CICC Bumbódromo e Batalhão CICC</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONECTIVIDADE ══ -->
+<div class="pane" id="pane-conectividade">
+  <div class="sec-label">Rede Wi-Fi — 36 pontos de acesso Ruckus</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-wifi" style="color:#00AF66"></i><span class="card-hd-title">Bumbódromo</span><span class="pill pill-green">29 APs</span></div>
+      <div class="card-body">
+        <div class="bar-row"><span class="bar-lbl">Arena — cobertura geral</span><div class="bar-track"><div class="bar-fill" style="width:93%;background:#00AF66"></div></div><span class="bar-num">27</span></div>
+        <div class="bar-row"><span class="bar-lbl">Sala SEC dedicada</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:#023F5E"></div></div><span class="bar-num">1</span></div>
+        <div class="bar-row"><span class="bar-lbl">Sala CICC dedicada</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:#023F5E"></div></div><span class="bar-num">1</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><i class="fa-solid fa-wifi" style="color:#00AF66"></i><span class="card-hd-title">Externos e institucionais</span><span class="pill pill-green">7 APs</span></div>
+      <div class="card-body">
+        <div class="bar-row"><span class="bar-lbl">SEC Catedral</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:#023F5E"></div></div><span class="bar-num">2</span></div>
+        <div class="bar-row"><span class="bar-lbl">Batalhão CICC</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#4a3aa7"></div></div><span class="bar-num">1</span></div>
+        <div class="bar-row"><span class="bar-lbl">Casa do Governador / SEC</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#4a3aa7"></div></div><span class="bar-num">1</span></div>
+        <div class="bar-row"><span class="bar-lbl">Casa de apoio Logic Pro</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#718096"></div></div><span class="bar-num">1</span></div>
+        <div class="bar-row"><span class="bar-lbl">Camarote Brahma</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#eda100"></div></div><span class="bar-num">1</span></div>
+        <div class="bar-row"><span class="bar-lbl">Rádio Difusora</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#eda100"></div></div><span class="bar-num">1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Links e redundâncias — conforme TAC</div>
+  <div class="conn"><div class="conn-icon b"><i class="fa-solid fa-tower-broadcast"></i></div><div class="conn-body"><div class="conn-title">Link principal SEC — internet dedicada</div><div class="conn-desc">1 Gbps entregue nas salas operacionais do Bumbódromo antes do início do evento</div></div><span class="pill pill-green">1 Gbps · Ativo</span></div>
+  <div class="conn"><div class="conn-icon b"><i class="fa-solid fa-server"></i></div><div class="conn-body"><div class="conn-title">CCR Datacom — POP Parintins</div><div class="conn-desc">Concentrador instalado definitivamente com nobreak 720VA de sustentação</div></div><span class="pill pill-green">Ativo</span></div>
+  <div class="conn"><div class="conn-icon g"><i class="fa-solid fa-network-wired"></i></div><div class="conn-body"><div class="conn-title">OLT — 44 ONUs ativas</div><div class="conn-desc">Portas PON 1/1/1 (10 Up) · 1/1/2 (19 Up) · 1/1/3 (15 Up) — todas com status Up</div></div><span class="pill pill-green">44 Up</span></div>
+  <div class="conn"><div class="conn-icon p"><i class="fa-solid fa-broadcast-tower"></i></div><div class="conn-body"><div class="conn-title">Enlace rádio PTP</div><div class="conn-desc">Comunicação ponto a ponto — apoio operacional e redundância</div></div><span class="pill pill-purple">Ativo</span></div>
+  <div class="conn"><div class="conn-icon a"><i class="fa-solid fa-satellite"></i></div><div class="conn-body"><div class="conn-title">Starlink Governador</div><div class="conn-desc">Link dedicado para demanda do Governo do Estado do Amazonas</div></div><span class="pill pill-amber">Configurada</span></div>
+  <div class="conn"><div class="conn-icon a"><i class="fa-solid fa-satellite"></i></div><div class="conn-body"><div class="conn-title">Starlink Container — contingência crítica</div><div class="conn-desc">Reserva do NOC — garante continuidade em caso de falha dos demais links</div></div><span class="pill pill-amber">Reserva ativa</span></div>
+  <div class="conn"><div class="conn-icon g"><i class="fa-solid fa-building"></i></div><div class="conn-body"><div class="conn-title">Amazon River — ponto institucional</div><div class="conn-desc">1 modem · 2 Ruckus · 1 switch — conectividade entregue</div></div><span class="pill pill-green">Ativo</span></div>
+</div>
+
+<!-- ══ ESCOPO ══ -->
+<div class="pane" id="pane-escopo">
+  <div class="sec-label">Entregas conforme Termo de Abertura do Projeto — TAC</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-body" style="padding-top:12px">
+      <div class="esc-row"><span class="esc-org esc-ssp">SSP-AM</span><span class="esc-desc"><strong>Pontos de Vigilância (PVGs)</strong> com infraestrutura de fibra óptica e enlaces PTP — cobertura da cidade de Parintins</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-ssp">SSP-AM</span><span class="esc-desc"><strong>Sistema de videomonitoramento ativo</strong> — 27 câmeras PTZ, Bullet e Fisheye com imagens ao CICC Parintins e CICC Manaus</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-ssp">SSP-AM</span><span class="esc-desc"><strong>Sustentação operacional contínua</strong> — NOC local no container com monitoramento 24h e plantão nas noites do festival</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-sec">SEC</span><span class="esc-desc"><strong>Internet dedicada de 1 Gbps</strong> entregue antecipadamente nas salas operacionais do Bumbódromo</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-sec">SEC</span><span class="esc-desc"><strong>Rede Wi-Fi de alta densidade</strong> — 36 pontos de acesso Ruckus cobrindo arena, salas, camarotes e áreas institucionais</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-sec">SEC</span><span class="esc-desc"><strong>Pontos institucionais estratégicos</strong> — conectividade dedicada na SEC Catedral, Amazon River, Batalhão CICC e Casa do Governador</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-sec">SEC</span><span class="esc-desc"><strong>Links de contingência satelital</strong> — 2 Starlinks disponibilizadas para continuidade da operação em cenários críticos</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-senge">SENGE</span><span class="esc-desc"><strong>Sistema de reconhecimento facial</strong> — 36 câmeras instaladas no Bumbódromo, Aeroporto, Porto, pontos de rua e Totens</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-senge">SENGE</span><span class="esc-desc"><strong>Câmeras corporais (Bodycams)</strong> — 5 unidades com Dok Station disponibilizadas para a equipe do CICC</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-senge">SENGE</span><span class="esc-desc"><strong>Câmeras PTZ em pontos estratégicos</strong> — torres de iluminação Lado Garantido e Caprichoso, Ferradura e pontos externos</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+      <div class="esc-row"><span class="esc-org esc-senge">SENGE</span><span class="esc-desc"><strong>Leitura veicular (LPR)</strong> — 4 Pontos de Controle Local com 7 câmeras nos principais acessos de Parintins</span><i class="fa-solid fa-circle-check esc-check"></i></div>
+    </div>
+  </div>
+  <div class="sec-label">Pendências registradas</div>
+  <div class="card">
+    <div class="card-body">
+      <div class="row"><span class="dot a"></span><div class="row-text"><strong>1 câmera Hikvision danificada</strong> — recebida com defeito, peça faltando</div></div>
+      <div class="row"><span class="dot a"></span><div class="row-text"><strong>1 câmera Hikvision sem sustentação</strong> — recebida sem suporte e sem parafuso</div></div>
+      <div class="row"><span class="dot g"></span><div class="row-text"><strong>Solução imediata:</strong> 2 câmeras Dahua instaladas nas posições correspondentes</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TIMELINE ══ -->
+<div class="pane" id="pane-timeline">
+  <div id="tl-root"></div>
+</div>
+
+<!-- ══ EQUIPE ══ -->
+<div class="pane" id="pane-equipe">
+  <div class="sec-label">Estrutura organizacional do projeto</div>
+  <div class="eq-grid" style="margin-bottom:12px">
+    <div class="eq-item"><div class="eq-av">FS</div><div><div class="eq-name">Francisco Sales</div><div class="eq-role">Gerente do Projeto</div></div></div>
+    <div class="eq-item"><div class="eq-av">CS</div><div><div class="eq-name">Cleyton Sales</div><div class="eq-role">Gestor de Contrato</div></div></div>
+    <div class="eq-item"><div class="eq-av">SC</div><div><div class="eq-name">Sidnei Colares</div><div class="eq-role">Responsável Técnico em Campo</div></div></div>
+    <div class="eq-item"><div class="eq-av">LA</div><div><div class="eq-name">Lucas Adart</div><div class="eq-role">Operação Remota</div></div></div>
+    <div class="eq-item"><div class="eq-av">GA</div><div><div class="eq-name">Gilberto Alves</div><div class="eq-role">Supervisor Local — Container</div></div></div>
+    <div class="eq-item"><div class="eq-av">SS</div><div><div class="eq-name">Simone Santos</div><div class="eq-role">Gerente Administrativo</div></div></div>
+    <div class="eq-item"><div class="eq-av">DB</div><div><div class="eq-name">Demetrius Barbosa</div><div class="eq-role">Logística de Transporte</div></div></div>
+    <div class="eq-item"><div class="eq-av">TS</div><div><div class="eq-name">Thiago Silva</div><div class="eq-role">Infraestrutura Elétrica</div></div></div>
+  </div>
+  <div class="sec-label">Escala de plantão — noites do festival</div>
+  <div class="plantao">
+    <div class="plantao-title"><i class="fa-solid fa-moon" style="margin-right:6px"></i>Período crítico — 25 a 28 de junho de 2026</div>
+    <div class="plantao-row">25/06 — Festa dos Visitantes: Marcelo Oliveira e Tião</div>
+    <div class="plantao-row">26/06 — 1ª Noite do Festival: Christian e Tiago</div>
+    <div class="plantao-row">27/06 — 2ª Noite do Festival: a definir</div>
+    <div class="plantao-row">28/06 — 3ª Noite do Festival (encerramento): a definir</div>
+  </div>
+  <div class="sec-label" style="margin-top:14px">Almoxarifado de campo</div>
+  <div class="card">
+    <div class="card-body">
+      <div class="row"><span class="dot g"></span><div class="row-text"><strong>Jean</strong> — responsável pelo almoxarifado em campo · relatórios diários de 08/06 a 25/06</div></div>
+      <div class="row"><span class="dot b"></span><div class="row-text">Todos os materiais conferidos, organizados e registrados com destinatário e finalidade</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">Logic Pro Tecnologia da Informação &nbsp;·&nbsp; Festival de Parintins 2026 &nbsp;·&nbsp; Documento de uso interno</div>
+</div><!-- /panel -->
+
+<script>
+// Tabs
+document.getElementById('tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('pane-' + tab.dataset.tab).classList.add('active');
+});
+
+// Timeline data
+const days = [
+  {date:'06/06',day:'Sexta-feira',phase:'impl',hl:'Infraestrutura elétrica e montagem do container',tags:['rede','energia'],
+   alm:[{t:'Equipamentos Datacom recebidos e conferidos'},{t:'Materiais elétricos separados para início das atividades'}],
+   campo:[{t:'<strong>Manutenção do quadro elétrico</strong> do Bumbódromo'},{t:'Lançamento de cabo elétrico do gerador'},{t:'Ligação elétrica do container operacional'},{t:'Montagem da escada de acesso ao container'},{t:'Instalação da saia, lona superior e porta do container'},{t:'Ativação do sinal do POP para o container — Porta 1 DIO (sinal −7)'}],
+   nota:'Primeiro dia de atividades presenciais em Parintins. Foco em infraestrutura de base.',nc:''},
+  {date:'08/06',day:'Domingo',phase:'impl',hl:'Início da instalação de câmeras e infraestrutura de rede',tags:['cam','rede','energia'],
+   alm:[{t:'<strong>10 câmeras Speed Dome</strong> + 10 suportes braço'},{t:'<strong>10 caixas outdoor</strong>'},{t:'<strong>5 switches Zyxel</strong> · 1 CCR · 1 par GBIC SFP/XFP'},{t:'10 modems · 20 Patch Cord · 6 nobreaks · 7 fontes universais'},{t:'50 parafusos J · 50 BAP · 15 PTOs · 10 cordões PTO · 1 bobina cabo Drop'}],
+   campo:[{t:'Instalação de <strong>10 câmeras Speed Dome</strong> com suportes e cabeamento'},{t:'Instalação de <strong>10 caixas outdoor</strong> para proteção em ambiente externo'},{t:'Montagem de todos os monitores nas baias operacionais do CICC'},{t:'Instalação de todos os televisores — fixação, conexões e integração'},{t:'Preparação e testes de switches, modems, CCR e acessórios de rede'}],
+   nota:'Nenhuma ocorrência registrada. Atividades concluídas conforme cronograma.',nc:''},
+  {date:'09/06',day:'Segunda-feira',phase:'impl',hl:'Expansão da rede Wi-Fi e câmeras de vigilância',tags:['cam','rede','facial'],
+   alm:[{t:'<strong>10 câmeras Speed Dome</strong> adicionais · <strong>4 câmeras Fisheye</strong>'},{t:'<strong>17 equipamentos Ruckus</strong> · 5 switches Zyxel'},{t:'15 nobreaks · 45 Patch Cord · 14 modems 420 · 5 PTOs Roseta'}],
+   campo:[{t:'Conclusão de <strong>10 câmeras Speed Dome</strong>'},{t:'Instalação de <strong>4 câmeras Fisheye</strong> na área dos containers'},{t:'Instalação de <strong>17 Ruckus</strong> — Lado Garantido, Caprichoso e demais áreas'},{t:'Instalação de <strong>5 switches Zyxel</strong> · ativação da sala SEC de credenciamento'},{t:'Equipamentos ativos em 3 racks · reparo do toldo'}],
+   nota:'Dois turnos de trabalho. Fusões de fibra e lançamento de cabo Drop nos PVGs.',nc:''},
+  {date:'10/06',day:'Terça-feira',phase:'impl',hl:'Configuração de câmeras LPR e faciais + PCLs',tags:['lpr','facial','rede'],
+   alm:[{t:'<strong>16 Ruckus</strong> — 7 R350 Outdoor e 9 R550 Indoor · <strong>1 Starlink</strong>'},{t:'<strong>1 par rádio enlace PTP</strong> · 1 caixa cabo blindado CAT6'},{t:'Injetores PoE Intelbras · 2 nobreaks · 6 Patch Cord · 2 modems para PCLs'}],
+   campo:[{t:'<strong>8 câmeras LPR configuradas</strong> — 2 encaminhadas para instalação'},{t:'<strong>17 câmeras faciais configuradas</strong> e prontas para campo'},{t:'PCLs instalados: <strong>Rua Paraíba</strong> e <strong>Rua Barreirinha</strong>'},{t:'Starlink ativada no container · rádio enlace PTP configurado'},{t:'Cabo CAT6 rompido em corredor identificado e substituído imediatamente'}],
+   nota:'Ponto da Catedral sem sinal — pendência registrada. Vistoria no Batalhão.',nc:''},
+  {date:'11/06',day:'Quarta-feira',phase:'impl',hl:'PCLs concluídos e câmeras nas torres de iluminação',tags:['cam','rede','lpr'],
+   alm:[{t:'<strong>1 Ruckus R550</strong> + <strong>5 Ruckus R350</strong> · 2 nobreaks'},{t:'2 modems 420 · 3 injetores PoE Intelbras · 4 caixas de emenda'},{t:'3 caixas de cabo CAT6 · 30 parafusos J · EPIs completos'}],
+   campo:[{t:'Conclusão dos PCLs: <strong>Bifurcação Sentido Garantido</strong> e <strong>Curral Caprichoso</strong>'},{t:'<strong>Speed Dome na torre de iluminação</strong> — Lado Caprichoso'},{t:'<strong>Speed Dome na torre de iluminação</strong> — Lado Garantido'},{t:'Cabo CAT6 lançado no 7º andar — Tapiri, Rack 10'},{t:'Manutenção corretiva: cabo cortado no 5º andar — substituído e religado ao Rack 09'}],
+   nota:'Trabalho em altura com uso obrigatório de EPIs.',nc:''},
+  {date:'12/06',day:'Quinta-feira',phase:'impl',hl:'Maior dia de instalação — 30 câmeras em campo',tags:['cam','facial'],
+   alm:[{t:'<strong>17 câmeras faciais</strong> · <strong>10 câmeras Bullet</strong> · <strong>3 Speed Dome</strong>'},{t:'5 adaptadores bracket · 1 switch Burrinho · 2 modems · 3 nobreaks'},{t:'200 conectores RJ45 · 100 abraçadeiras · EPIs completos'}],
+   campo:[{t:'<strong>17 câmeras faciais instaladas</strong> nos pontos definitivos'},{t:'<strong>10 câmeras Bullet instaladas</strong> — 8 na Ferradura e 2 internas'},{t:'<strong>3 câmeras Speed Dome instaladas</strong> na área da Ferradura'},{t:'Abastecimento do gerador · manutenção de posicionamento'}],
+   nota:'30 câmeras instaladas em um único dia — maior volume da operação.',nc:''},
+  {date:'13/06',day:'Sábado',phase:'impl',hl:'Pontos faciais SSP Externo e organização de cabos',tags:['cam','facial'],
+   alm:[{t:'<strong>5 câmeras Bullet</strong> · <strong>2 Ruckus T350</strong>'},{t:'1 injetor PoE Dahua · 1 injetor PoE Intelbras · 2 Patch Cord · cabo blindado'}],
+   campo:[{t:'Instalação de <strong>2 pontos faciais para o sistema SSP Externo</strong>'},{t:'Instalação de <strong>5 câmeras Bullet</strong> internas · <strong>2 Ruckus T350</strong>'},{t:'Organização geral de cabos e manutenção em pontos já instalados'}],
+   nota:'Todos os equipamentos operacionais ao final do dia. Sem ocorrências.',nc:''},
+  {date:'15/06',day:'Segunda-feira',phase:'impl',hl:'SEC Catedral e substituição de switch defeituoso',tags:['cam','rede','manut'],
+   alm:[{t:'<strong>2 câmeras Bullet</strong> · <strong>1 switch Zyxel</strong> (substituição por defeito)'},{t:'<strong>2 Starlinks</strong> entregues · 5 injetores PoE Ruijie · 10 Patch Cord'}],
+   campo:[{t:'Instalação de <strong>3 pontos da SEC na Catedral</strong> — mão de obra Logic Pro'},{t:'Substituição do <strong>switch Zyxel com defeito</strong>'},{t:'Troca do banco de baterias · manutenção interna Bumbódromo'}],
+   nota:'Injetores PoE Ruijie adotados como padrão do projeto pela estabilidade comprovada.',nc:''},
+  {date:'16/06',day:'Terça-feira',phase:'impl',hl:'Manutenção do POP e infraestrutura elétrica',tags:['energia','rede'],
+   alm:[{t:'<strong>4 baterias estacionárias</strong> entregues ao Sr. Thiago Silva — POP Parintins'}],
+   campo:[{t:'Instalação da SEC — lançamento de cabo Drop (mão de obra Logic Pro)'},{t:'Etiquetagem e identificação de todos os cabos internos do Bumbódromo'},{t:'Troca do banco de baterias do POP Parintins'}],
+   nota:'Foco em manutenção elétrica e documentação dos cabos.',nc:''},
+  {date:'17/06',day:'Quarta-feira',phase:'impl',hl:'CCR no POP, Amazon River e Catedral SEC',tags:['rede','cam','facial'],
+   alm:[{t:'<strong>1 CCR Datacom</strong> — instalação definitiva no POP Parintins'},{t:'<strong>9 câmeras faciais</strong> para o Sr. Vinícius · 1 nobreak 700VA · 4 GBICs'},{t:'4 rádios Ruckus · 1 Ruckus R550 · 1 switch · 1 modem · 2 fontes CA + 1 CC backup'}],
+   campo:[{t:'Manutenção corretiva: falta de energia em 2 racks — nobreak substituído'},{t:'Instalação na <strong>Catedral SEC</strong>: 2 Ruckus e cabo CAT6 blindado'},{t:'Instalação no <strong>Amazon River</strong>: 1 modem, 2 Ruckus, 1 switch, 1 filtro de linha'},{t:'<strong>CCR instalada definitivamente no POP Parintins</strong> · soldagem suporte container'}],
+   nota:'',nc:''},
+  {date:'18/06',day:'Quinta-feira',phase:'impl',hl:'Aeroporto e expansão interna do CICC',tags:['cam','rede'],
+   alm:[{t:'<strong>1 Mikrotik GR3</strong> · <strong>1 Ruckus R550</strong> · <strong>2 câmeras faciais Dahua</strong>'},{t:'1 nobreak 720VA · 1 switch · 1 modem · 12 Patch Cord · 4 injetores Ruijie'}],
+   campo:[{t:'<strong>Câmera facial instalada no Aeroporto de Parintins</strong>'},{t:'Lançamento de cabo UTP CAT6 no Aeroporto'},{t:'Vistoria técnica na Rádio Difusora e no Mercado Municipal'}],
+   nota:'',nc:''},
+  {date:'19/06',day:'Sexta-feira',phase:'impl',hl:'Porto de Parintins, Difusora e Mercado Municipal',tags:['cam','rede'],
+   alm:[{t:'<strong>Ruckus R550 e R350</strong> · <strong>Mikrotik GR3</strong>'},{t:'7 injetores Ruijie · 2 injetores Intelbras · 12 Patch Cord · 1 caixa CAT6 · 1 bobina Drop'},{t:'100 abraçadeiras médias + grandes + pequenas · 25 alças · 20 laços'}],
+   campo:[{t:'Câmera e cabo CAT6 instalados no <strong>Porto de Parintins</strong>'},{t:'Troca de suporte com defeito no Aeroporto'},{t:'Instalação na <strong>Rádio Difusora</strong> e no <strong>Mercado Municipal</strong>'}],
+   nota:'',nc:''},
+  {date:'20/06',day:'Sábado',phase:'impl',hl:'Totem e Batalhão — reta final da implantação',tags:['cam','rede'],
+   alm:[{t:'<strong>1 câmera Fisheye</strong> · <strong>1 Ruckus R550</strong> · 1 caixa CAT6 · 5 Patch Cord'}],
+   campo:[{t:'Instalação do <strong>Totem</strong> — câmera e conectividade'},{t:'Instalação no <strong>Batalhão</strong>'}],
+   nota:'',nc:''},
+  {date:'22/06',day:'Segunda-feira',phase:'disp',hl:'✓ Disponibilização completa — sistema validado e entregue',tags:['rede'],
+   alm:[{t:'7 fitas Velcro · 2 adaptadores HDMI — materiais de acabamento final'}],
+   campo:[{t:'<strong>Sistema completamente disponibilizado</strong> para validação'},{t:'36 APs · 44 ONUs · 86 câmeras · 4 PCLs · 2 Starlinks operacionais'},{t:'Internet SEC: 1 Gbps · CICC em plena operação'}],
+   nota:'Marco de entrega — prazo cumprido conforme o TAC.',nc:''},
+  {date:'23/06',day:'Terça-feira',phase:'op',hl:'Pré-operação — Bodycams e Starlink Governador',tags:['gov','rede'],
+   alm:[{t:'<strong>5 Bodycams completas</strong> + 1 Dok Station'},{t:'<strong>1 Starlink completa</strong> — demanda do Governador · 1 Ruckus T350'}],
+   campo:[{t:'Instalação do ponto <strong>SEC Governador</strong>'},{t:'<strong>5 Bodycams ativadas</strong> e entregues para a equipe do CICC'},{t:'Starlink configurada para demanda do Governo do Estado'}],
+   nota:'',nc:''},
+  {date:'24/06',day:'Quarta-feira',phase:'op',hl:'Véspera do festival — instalações finais externas',tags:['cam','rede','gov'],
+   alm:[{t:'<strong>2 Ruckus T350</strong> + injetores · <strong>1 Starlink</strong> reserva container'},{t:'1 nobreak 720VA para o POP Parintins · 3 Patch Cord · 1 filtro de linha'}],
+   campo:[{t:'Instalação na <strong>Residência Difusora</strong>'},{t:'Instalação no <strong>Ônibus da Polícia Civil — POE</strong>'},{t:'Instalação no Bumbódromo — <strong>Camarote Brahma</strong>'},{t:'Nobreak instalado no POP para sustentação da CCR (não suporta entrada DC)'}],
+   nota:'CCR instalada não suporta entrada de energia DC — nobreak necessário.',nc:'warn'},
+  {date:'25/06',day:'Quinta-feira',phase:'prev',hl:'Festa dos Visitantes — véspera do festival principal',tags:['prev'],
+   alm:[{t:'1 câmera Bullet · 1 injetor Ruijie · 4 Patch Cord · 1 cadeado'}],
+   campo:[{t:'Sistema em plena operação para a <strong>Festa dos Visitantes</strong>'},{t:'Plantão noturno: <strong>Marcelo Oliveira</strong> e <strong>Tião</strong>'}],
+   nota:'Festa dos Visitantes — evento precursor das três noites oficiais.',nc:'warn'},
+  {date:'26/06',day:'Sexta-feira',phase:'fest',hl:'1ª Noite do Festival — Garantido × Caprichoso',tags:['fest'],
+   alm:[],
+   campo:[{t:'Início do <strong>Festival de Parintins 2026</strong> — 1ª noite oficial'},{t:'Videomonitoramento, reconhecimento facial e LPR em operação plena'},{t:'Plantão noturno: <strong>Christian</strong> e <strong>Tiago</strong>'},{t:'NOC container monitorando todos os sistemas em tempo real'}],
+   nota:'MTTR meta: até 2 horas para restabelecimento de qualquer falha crítica.',nc:'crit'},
+  {date:'27/06',day:'Sábado',phase:'fest',hl:'2ª Noite do Festival — Garantido × Caprichoso',tags:['fest'],
+   alm:[],
+   campo:[{t:'2ª noite oficial do <strong>Festival de Parintins 2026</strong>'},{t:'Operação contínua — todos os sistemas de segurança e conectividade ativos'},{t:'NOC container em operação 24h'}],
+   nota:'',nc:''},
+  {date:'28/06',day:'Domingo',phase:'fest',hl:'3ª Noite do Festival — encerramento da operação',tags:['fest'],
+   alm:[],
+   campo:[{t:'3ª e última noite oficial do <strong>Festival de Parintins 2026</strong>'},{t:'Operação completa até o encerramento do evento'},{t:'Início do processo de desmobilização após encerramento'}],
+   nota:'Encerramento do período crítico da operação.',nc:'crit'},
+];
+
+const phaseLabels = {impl:'Fase de Implantação',disp:'Disponibilização',op:'Operação',prev:'Pré-Festival',fest:'Festival de Parintins 2026'};
+const tagLabels = {cam:'Câmeras',rede:'Rede',energia:'Energia',facial:'Faciais',lpr:'LPR / PCL',manut:'Manutenção',gov:'Governamental',prev:'Pré-Festival',fest:'Festival'};
+
+const root = document.getElementById('tl-root');
+const spine = document.createElement('div');
+spine.className = 'tl-spine';
+let phase = '';
+
+days.forEach(d => {
+  if (d.phase !== phase) {
+    phase = d.phase;
+    const sep = document.createElement('div');
+    sep.className = 'phase-sep';
+    sep.textContent = '— ' + phaseLabels[d.phase];
+    spine.appendChild(sep);
+  }
+  const block = document.createElement('div');
+  block.className = 'tl-block';
+  const dotEl = document.createElement('div');
+  dotEl.className = 'tl-dot-outer ' + d.phase;
+  block.appendChild(dotEl);
+  const card = document.createElement('div');
+  card.className = 'tl-card' + (d.phase==='fest'?' is-fest':d.phase==='disp'?' is-disp':'');
+  const hd = document.createElement('div');
+  hd.className = 'tl-hd';
+  hd.innerHTML = `<span class="tl-date">${d.date}</span><span class="tl-day">${d.day}</span><span class="tl-hl">${d.hl}</span><div class="tl-tags">${d.tags.map(t=>`<span class="tl-tag ${t}">${tagLabels[t]}</span>`).join('')}</div><i class="fa-solid fa-chevron-down chevron"></i>`;
+  const body = document.createElement('div');
+  body.className = 'tl-body';
+  const sides = document.createElement('div');
+  sides.className = 'tl-sides';
+  if (d.alm.length > 0) {
+    const al = document.createElement('div');
+    al.className = 'tl-side';
+    al.innerHTML = `<div class="tl-side-lbl lbl-alm"><i class="fa-solid fa-box-open" style="font-size:11px"></i> Saída do almoxarifado</div>` + d.alm.map(i=>`<div class="tl-item"><span class="tl-bul alm"></span><span class="tl-item-text">${i.t}</span></div>`).join('');
+    sides.appendChild(al);
+  }
+  const cl = document.createElement('div');
+  cl.className = 'tl-side';
+  if (!d.alm.length) cl.style.gridColumn = '1/-1';
+  cl.innerHTML = `<div class="tl-side-lbl lbl-campo"><i class="fa-solid fa-screwdriver-wrench" style="font-size:11px"></i> Executado em campo</div>` + d.campo.map(i=>`<div class="tl-item"><span class="tl-bul campo"></span><span class="tl-item-text">${i.t}</span></div>`).join('');
+  sides.appendChild(cl);
+  body.appendChild(sides);
+  if (d.nota) {
+    const n = document.createElement('div');
+    n.className = 'tl-nota' + (d.nc ? ' '+d.nc : '');
+    n.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${d.nota}</span>`;
+    body.appendChild(n);
+  }
+  hd.addEventListener('click', () => {
+    const open = body.classList.toggle('open');
+    hd.querySelector('.chevron').classList.toggle('open', open);
+  });
+  card.appendChild(hd);
+  card.appendChild(body);
+  block.appendChild(card);
+  spine.appendChild(block);
+});
+root.appendChild(spine);
+</script>
+</body>
+</html>
